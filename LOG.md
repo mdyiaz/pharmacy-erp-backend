@@ -29,3 +29,4 @@ Project: Pharmacy ERP + POS backend (SRS v2.0) — Go + PostgreSQL.
 
 ## Session log
 - Session 1 (in progress): created `backend/`, `go.mod`, this log, base layer skeletons (router, controller, service, repository), module folder skeleton for all 8 modules (module, controller, service, repository, dto per module). `go build ./...` passes.
+- Reusable upload/image helper added at `src/util/uploads/uploads.go` (Parse, IsImage, IsAudio, IsPDF, ImageSize for png/jpg).
