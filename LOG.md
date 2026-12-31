@@ -28,5 +28,12 @@ Project: Pharmacy ERP + POS backend (SRS v2.0) — Go + PostgreSQL.
 6. Cross-cutting (Notifications, Setup, Subscription, AI, Online OTC, compliance, hover notes)
 
 ## Session log
-- Session 1 (in progress): created `backend/`, `go.mod`, this log, base layer skeletons (router, controller, service, repository), module folder skeleton for all 8 modules (module, controller, service, repository, dto per module). `go build ./...` passes.
+- Session 1 (completed): created `backend/`, `go.mod`, this log, base layer skeletons (router, controller, service, repository), module folder skeleton for all 8 modules (module, controller, service, repository, dto per module). `go build ./...` passes.
 - Reusable upload/image helper added at `src/util/uploads/uploads.go` (Parse, IsImage, IsAudio, IsPDF, ImageSize for png/jpg).
+- srs.md updated with new requirements: POS-13 (barcode scanner input), POS-14 (camera scan), INV-14 (label print), SAL-11 (final invoice print), ONL-08 (order invoice print).
+
+- Session 2 (in progress): implemented Master Data module (src/modules/master-data): DTOs (Medicine, Customer, Supplier, ShelfLocation, DeviceToken), repository interfaces + in-memory implementations, service with business rules (search, Add New Medicine fallback, create helpers), controller handlers, and service tests. Seeded 3 sample medicines from BDDrugBank-like data.
+
+- Tests added: src/util/uploads/uploads_test.go (Parse image, IsAudio, IsPDF, missing field) and src/modules/master-data/controller_test.go (AddNewMedicine handler).
+
+- Test code moved to a dedicated `tests/` folder: `tests/master_data_test.go` (master-data service + controller tests) and `tests/uploads_test.go` (uploads tests). Old colocated test files removed.
